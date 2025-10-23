@@ -119,6 +119,9 @@
     'sid': {
         'pkgs': ['python3-apt', 'apt-transport-https', 'libmnl0'],
     },
+    'jammy': {
+        'pkgs': ['python3-apt', 'apt-transport-https', 'libmnl0'],
+    },
 }, grain='oscodename', merge=salt['pillar.get']('linux:system'))) %}
 
 {% set banner = salt['grains.filter_by']({
@@ -393,6 +396,12 @@ Debian:
          },
     },
 }, merge=salt['grains.filter_by']({
+    'CentOS Stream 8': {
+      'lvm_services': ['lvm2-lvmpolld', 'lvm2-monitor'],
+    },
+    'jammy': {
+      'lvm_services': ['lvm2-monitor'],
+    },
     'focal': {
       'lvm_services': ['lvm2-monitor'],
     },
